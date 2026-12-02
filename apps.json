@@ -7,7 +7,7 @@
     "description": "A short description of what your Android app does and who it is for.",
     "whatsNew": "Initial release.\nAdd the main features or fixes included in this version.",
     "fileSize": "12.4 MB",
-    "iconUrl": "img/apps/your-app-icon.png",
+    "iconUrl": "img/your-app-icon.png",
     "apkUrl": "https://github.com/zekli9/YOUR_REPOSITORY/releases/download/v1.0/your-app-v1.0.apk"
   }
 ]
