@@ -1,13 +1,13 @@
 [
   {
-    "id": "sample-app",
-    "name": "Your App Name",
-    "version": "v1.0",
+    "id": "V1",
+    "name": "Minecraft Bedrock",
+    "version": "v1.26.66",
     "versionCode": 1,
-    "description": "A short description of what your Android app does and who it is for.",
-    "whatsNew": "Initial release.\nAdd the main features or fixes included in this version.",
-    "fileSize": "12.4 MB",
-    "iconUrl": "img/your-app-icon.png",
-    "apkUrl": "https://github.com/zekli9/YOUR_REPOSITORY/releases/download/v1.0/your-app-v1.0.apk"
+    "description": "Minecraft Bedrock Edition official full release",
+    "whatsNew": "You can check on the official website",
+    "fileSize": "379 MB",
+    "iconUrl": "img/minecraft.png",
+    "apkUrl": "https://github.com/zekli9/zekli9.github.io/releases/download/V1/minecraft-26-66.apk"
   }
 ]
