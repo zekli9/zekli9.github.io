@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0515" />
+  <meta name="description" content="Download free Android apps and community project tools from Zekli Store." />
+  <title>Android Apps – Zekli Store</title>
+
+  <!-- Same Poppins font and global theme as the main Zekli Store website. -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* App Store page styles: built on top of Zekli Store's shared style.css. */
+    :root {
+      --app-border: rgba(255, 200, 255, 0.32);
+      --app-panel: rgba(17, 8, 34, 0.88);
+    }
+
+    body { min-height: 100vh; }
+
+    .navbar { gap: 14px; }
+    .navbar nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px 0;
+    }
+    .navbar nav a.active {
+      color: var(--accent-pink-soft);
+      opacity: 1;
+      text-shadow: 0 0 10px rgba(255, 137, 230, 0.65);
+    }
+
+    .appstore-hero {
+      padding: 82px 40px 30px;
+      max-width: 1120px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .appstore-kicker {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 6px 13px;
+      border: 1px solid var(--app-border);
+      border-radius: 999px;
+      color: var(--accent-cyan);
+      background: rgba(18, 10, 35, 0.72);
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .appstore-hero h1 {
+      margin-bottom: 12px;
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.15;
+      text-shadow: 0 0 18px rgba(255, 94, 220, 0.7);
+    }
+    .appstore-hero h1 span {
+      color: var(--accent-pink);
+    }
+    .appstore-hero p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: rgba(255,255,255,0.82);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .appstore-content {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 18px 40px 58px;
+    }
+    .appstore-section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 8px 18px;
+      margin-bottom: 20px;
+    }
+    .appstore-section-heading h2 {
+      margin: 0;
+      font-size: 25px;
+      text-shadow: 0 0 10px rgba(255, 183, 248, 0.55);
+    }
+    .app-count {
+      color: rgba(255,255,255,0.62);
+      font-size: 12px;
+    }
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+      gap: 22px;
+    }
+    .app-card {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid var(--app-border);
+      border-radius: 20px;
+      background: radial-gradient(circle at top left, rgba(255,190,255,0.19), rgba(12,6,25,0.97) 62%);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.34);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .app-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 183, 248, 0.7);
+      box-shadow: 0 16px 34px rgba(0,0,0,0.48), 0 0 18px rgba(179,124,255,0.13);
+    }
+    .app-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    .app-icon-wrap {
+      position: relative;
+      display: grid;
+      flex: 0 0 76px;
+      width: 76px;
+      height: 76px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(255,200,255,0.35);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,137,230,0.25), rgba(102,230,255,0.12));
+      box-shadow: 0 0 16px rgba(255,137,230,0.15);
+    }
+    .app-icon-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .app-icon-fallback {
+      display: none;
+      color: var(--accent-pink-soft);
+      font-size: 30px;
+      font-weight: 800;
+    }
+    .app-heading { flex: 1; min-width: 0; }
+    .app-heading h3 {
+      margin: 2px 0 7px;
+      font-size: 19px;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .app-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .app-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border: 1px solid rgba(255,183,248,0.28);
+      border-radius: 999px;
+      background: rgba(255,137,230,0.11);
+      color: var(--accent-pink-soft);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .app-badge.code {
+      color: var(--accent-cyan);
+      border-color: rgba(102,230,255,0.22);
+      background: rgba(102,230,255,0.07);
+    }
+    .app-description {
+      min-height: 48px;
+      margin: 0 0 15px;
+      color: rgba(255,255,255,0.84);
+      font-size: 13px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+    .whats-new {
+      margin: 0 0 15px;
+      padding: 12px 13px;
+      border: 1px solid rgba(179,124,255,0.27);
+      border-radius: 13px;
+      background: rgba(12,7,25,0.68);
+    }
+    .whats-new h4 {
+      margin: 0 0 6px;
+      color: var(--accent-cyan);
+      font-size: 12px;
+      letter-spacing: 0.4px;
+    }
+    .whats-new p {
+      margin: 0;
+      color: rgba(255,255,255,0.78);
+      font-size: 12px;
+      line-height: 1.65;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+    .app-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .app-file-size {
+      color: rgba(255,255,255,0.62);
+      font-size: 11px;
+    }
+    .app-download {
+      display: inline-block;
+      padding: 9px 17px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-pink), #ffd3f4);
+      color: #2b0a26;
+      box-shadow: 0 0 12px rgba(255,137,230,0.55);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .app-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 19px rgba(255,137,230,0.8);
+    }
+    .app-download.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+      box-shadow: none;
+    }
+
+    .store-message {
+      padding: 22px;
+      border: 1px dashed rgba(255,183,248,0.35);
+      border-radius: 16px;
+      background: rgba(17,8,34,0.65);
+      color: rgba(255,255,255,0.77);
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .store-message.error { border-color: rgba(255,130,150,0.5); }
+
+    .install-guide {
+      margin-top: 48px;
+      padding: 24px;
+      border: 1px solid var(--app-border);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(27,13,48,0.9), rgba(9,5,20,0.88));
+      box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+    }
+    .install-guide h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      text-shadow: 0 0 10px rgba(255,183,248,0.45);
+    }
+    .install-guide-intro {
+      margin-bottom: 17px;
+      color: rgba(255,255,255,0.72);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+    .guide-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px;
+      border: 1px solid rgba(255,200,255,0.16);
+      border-radius: 13px;
+      background: rgba(8,4,18,0.45);
+    }
+    .guide-number {
+      display: grid;
+      flex: 0 0 27px;
+      width: 27px;
+      height: 27px;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+      color: #210b26;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .guide-step p {
+      margin: 1px 0 0;
+      color: rgba(255,255,255,0.8);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+    .guide-step strong { color: #fff; }
+    .safety-note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--accent-cyan);
+      border-radius: 8px;
+      background: rgba(102,230,255,0.07);
+      color: rgba(255,255,255,0.78);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 800px) {
+      .navbar { align-items: center; flex-wrap: wrap; }
+      .navbar nav { justify-content: flex-start; }
+      .appstore-hero { padding: 60px 18px 24px; }
+      .appstore-content { padding: 15px 18px 45px; }
+    }
+    @media (max-width: 600px) {
+      .navbar { padding: 12px 16px; }
+      .navbar nav a { margin-left: 0; margin-right: 12px; font-size: 11px; }
+      .appstore-hero h1 { font-size: 32px; }
+      .appstore-hero p { font-size: 13px; }
+      .guide-grid { grid-template-columns: 1fr; }
+      .install-guide { padding: 18px; }
+      .app-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Lightweight matching loader. The page removes it after loading. -->
+  <div id="loader" aria-label="Loading Zekli Store">
+    <div class="loader-mascot">
+      <img src="img/mini-mascot.png" alt="" onerror="this.style.display='none'" />
+    </div>
+    <div class="loader-text">Loading Zekli Apps... ✨</div>
+  </div>
+
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="navbar">
+    <div class="logo">ZEKLI<span>STORE</span></div>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="custom-orders.html">Custom</a>
+      <a href="contact.html">Contact</a>
+      <a href="about.html">About</a>
+      <a href="cart.html">Cart</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="appstore.html" class="active" aria-current="page">Apps</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="appstore-hero">
+      <div class="appstore-kicker">Zekli Store • Android Downloads</div>
+      <h1>Your little corner of <span>Android apps</span> ✨</h1>
+      <p>Free apps, handy tools, and experiments made for our school and community projects. Choose an app below to view its latest release and download the APK.</p>
+    </section>
+
+    <section class="appstore-content" aria-labelledby="available-apps-title">
+      <div class="appstore-section-heading">
+        <h2 id="available-apps-title">📱 Available Apps</h2>
+        <span class="app-count" id="app-count">Loading apps...</span>
+      </div>
+
+      <div id="app-grid" class="app-grid" aria-live="polite">
+        <div class="store-message">Fetching the latest app list... 💗</div>
+      </div>
+
+      <section class="install-guide" aria-labelledby="install-guide-title">
+        <h2 id="install-guide-title">💡 How to Install / Update APKs</h2>
+        <p class="install-guide-intro">An APK is the Android installer file. Because these downloads are hosted outside Google Play, Android may ask you to approve the installation source.</p>
+        <div class="guide-grid">
+          <div class="guide-step">
+            <span class="guide-number">1</span>
+            <p><strong>Download the APK.</strong> Tap the app's Download APK button and wait for the file to finish downloading.</p>
+          </div>
+          <div class="guide-step">
+            <span class="guide-number">2</span>
+            <p><strong>Open the downloaded file.</strong> Use your notification, Downloads folder, or your phone's file manager.</p>
+          </div>
+          <div class="guide-step">
+            <span class="guide-number">3</span>
+            <p><strong>Approve this source when prompted.</strong> Android may open Settings so you can allow your browser or file manager to install this APK. The exact screen varies by phone.</p>
+          </div>
+          <div class="guide-step">
+            <span class="guide-number">4</span>
+            <p><strong>Tap Install.</strong> For an existing app, install the new APK over the old version and choose Update when Android offers it. Do not uninstall the old app first.</p>
+          </div>
+        </div>
+        <div class="safety-note"><strong>Stay safe:</strong> Only install APKs you expected and trust. Check that the app name and version are correct, review requested permissions, and leave Google Play Protect enabled. You can turn off the browser/file-manager install permission again after installing. Android is also expanding developer-verification checks globally during 2027; if your phone says an app is not registered, contact the developer rather than trying to bypass the warning.</div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Zekli Store • Made with ❤️ + Anime</p>
+  </footer>
+
+  <div class="assistant">
+    <img src="img/mini-mascot.png" alt="Mini Mascot" class="assistant-img" onerror="this.style.display='none'" />
+    <div class="assistant-bubble">Nyaa~ Need an app? 💗</div>
+  </div>
+
+  <script>
+    (() => {
+      const grid = document.getElementById('app-grid');
+      const count = document.getElementById('app-count');
+      const loader = document.getElementById('loader');
+
+      // Use textContent for JSON-supplied text so app metadata cannot inject HTML.
+      function addText(parent, tag, className, value) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        element.textContent = value == null ? '' : String(value);
+        parent.appendChild(element);
+        return element;
+      }
+
+      function safeUrl(value, allowRelative) {
+        if (typeof value !== 'string' || !value.trim()) return null;
+        try {
+          const url = new URL(value, window.location.href);
+          if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+          if (!allowRelative && url.origin !== 'https://github.com') return null;
+          return url.href;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function createAppCard(app) {
+        const card = document.createElement('article');
+        card.className = 'app-card';
+
+        const top = document.createElement('div');
+        top.className = 'app-card-top';
+        const iconWrap = document.createElement('div');
+        iconWrap.className = 'app-icon-wrap';
+        const fallback = addText(iconWrap, 'span', 'app-icon-fallback', '✦');
+        const icon = document.createElement('img');
+        icon.alt = '';
+        const iconUrl = safeUrl(app.iconUrl, true);
+        if (iconUrl) {
+          icon.src = iconUrl;
+          icon.addEventListener('error', () => {
+            icon.remove();
+            fallback.style.display = 'block';
+          }, { once: true });
+        } else {
+          fallback.style.display = 'block';
+        }
+        iconWrap.appendChild(icon);
+        top.appendChild(iconWrap);
+
+        const heading = document.createElement('div');
+        heading.className = 'app-heading';
+        addText(heading, 'h3', '', app.name || 'Unnamed app');
+        const badges = document.createElement('div');
+        badges.className = 'app-badges';
+        addText(badges, 'span', 'app-badge', app.version || 'Version unavailable');
+        if (Number.isInteger(app.versionCode)) {
+          addText(badges, 'span', 'app-badge code', 'Build ' + app.versionCode);
+        }
+        heading.appendChild(badges);
+        top.appendChild(heading);
+        card.appendChild(top);
+
+        addText(card, 'p', 'app-description', app.description || 'No description has been added yet.');
+
+        const whatsNew = document.createElement('div');
+        whatsNew.className = 'whats-new';
+        addText(whatsNew, 'h4', '', "What's New");
+        addText(whatsNew, 'p', '', app.whatsNew || 'No release notes provided.');
+        card.appendChild(whatsNew);
+
+        const bottom = document.createElement('div');
+        bottom.className = 'app-card-bottom';
+        addText(bottom, 'span', 'app-file-size', app.fileSize ? 'File size: ' + app.fileSize : 'APK size not listed');
+        const downloadUrl = safeUrl(app.apkUrl, false);
+        const button = document.createElement('a');
+        button.className = 'app-download' + (downloadUrl ? '' : ' disabled');
+        button.textContent = downloadUrl ? 'Download APK ↓' : 'Download unavailable';
+        if (downloadUrl) {
+          button.href = downloadUrl;
+          button.target = '_blank';
+          button.rel = 'noopener noreferrer';
+          button.setAttribute('aria-label', 'Download ' + (app.name || 'app') + ' APK');
+        } else {
+          button.setAttribute('aria-disabled', 'true');
+        }
+        bottom.appendChild(button);
+        card.appendChild(bottom);
+        return card;
+      }
+
+      async function loadApps() {
+        try {
+          // no-store helps visitors see the latest JSON after you publish an update.
+          const response = await fetch(new URL('apps.json', window.location.href), { cache: 'no-store' });
+          if (!response.ok) throw new Error('Could not load apps.json (HTTP ' + response.status + ').');
+          const apps = await response.json();
+          if (!Array.isArray(apps)) throw new Error('apps.json must contain a JSON array.');
+
+          const validApps = apps.filter(app => app && typeof app === 'object' && typeof app.id === 'string' && typeof app.name === 'string');
+          validApps.sort((a, b) => (Number(b.versionCode) || 0) - (Number(a.versionCode) || 0));
+          grid.replaceChildren();
+          count.textContent = validApps.length + (validApps.length === 1 ? ' app available' : ' apps available');
+
+          if (validApps.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'store-message';
+            empty.textContent = 'No apps have been published yet. Check back soon! ✨';
+            grid.appendChild(empty);
+            return;
+          }
+          validApps.forEach(app => grid.appendChild(createAppCard(app)));
+        } catch (error) {
+          console.error(error);
+          count.textContent = 'App list unavailable';
+          const message = document.createElement('div');
+          message.className = 'store-message error';
+          message.textContent = 'We could not load the app list. Please try again later. If you manage this site, check that apps.json exists beside appstore.html and contains valid JSON.';
+          grid.replaceChildren(message);
+        }
+      }
+
+      window.addEventListener('load', () => {
+        if (loader) loader.classList.add('hidden');
+      });
+      loadApps();
+    })();
+  </script>
+</body>
+</html>
